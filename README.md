@@ -7,7 +7,7 @@
 
 This practice shows how hash functions, message authentication, and password storage work through the implementatin of  SHA-256 (sha256.py), empirical hash measurements (measure.py), a length-extension attack against naive MACs alongside HMAC-SHA256 (mac.py and forge.py), unsalted password dictionary cracking and salting analysis (crack.py), and automated tests (tests/). Together, these modules demonstrate how a  hash function works from specification, how avalanche and birthday scaling behave in practice, why H(key || msg) fails under length extension while HMAC resists it, and how salting changes password-cracking cost.
 
-### SHA-256, MAC / HMAC, and Length Extension (Parts A & C)
+## SHA-256, MAC / HMAC, and Length Extension (Parts A & C)
 
 # Run SHA-256 self-checks and vectors
 ```bash
@@ -22,7 +22,7 @@ python3 mac.py
 python3 forge.py
 ```
 
-### Hash Measurements & Password Cracking (Parts B & D)
+## Hash Measurements & Password Cracking (Parts B & D)
 
 # Measure avalanche effect, birthday bound collisions, and preimage effort
 ```bash
@@ -83,8 +83,8 @@ Collisions were found deterministically by hashing `"0"`, `"1"`, `"2"`, ... and 
 * **Key length:** 18 bytes (`keylen + len(msg) = 58` bytes)
 * **Glue padding inserted:** **70 bytes** (`0x80` followed by 61 zero bytes and the 64-bit big-endian bit length `0x00000000000001d0` = 464 bits, bringing `key || msg || glue` to 128 bytes = 2 blocks).
 * **Extended message length:** **121 bytes** ($40 + 70 + 11$ bytes for `b"&role=admin"`).
-* **Extended message (hex):** `[PASTE HEX OUTPUT FROM python3 forge.py]`
-* **Forged tag (hex):** `[PASTE HEX OUTPUT FROM python3 forge.py]`
+* **Extended message (hex):** 757365723d73747564656e7426726f6c653d677565737426657870697265733d323032362d31322d3331800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e026726f6c653d61646d696e
+* **Forged tag (hex):** b0464fec2a6ca6532b99e20da7f485d4ca0fb3ac10d39e0746d4c243b119d4d0
 * **If `keylen` were unknown:** Because the exact byte length of `key || msg` determines both the glue padding length and the bit-length counter encoded in the last 8 bytes of that padding, an attacker without `keylen` simply iterates over plausible key lengths ($k = 1, 2, \dots, 64$ or $128$ bytes), constructs the candidate `(extended_msg, forged_tag)` for each $k$, and queries the verification oracle until one tag is accepted.
 
 ## 5. Length-Extension Forgery (C1) & HMAC Resistance (C2)
